@@ -11,10 +11,12 @@ class Ankitov < Formula
   def install
     # The dashboard and i18n assets are embedded into the binary at compile
     # time (include_str!), so one binary is self-contained.
-    system "cargo", "build", "--release", "-p", "backend"
-    libexec.install "target/release/backend"
+    system "cargo", "install", *std_cargo_args(path: "backend")
+    # cargo install placed `backend` under #{prefix}/bin; stage it next to the
+    # launcher + seed packs, then expose a single `ankitov` command.
+    libexec.install prefix/"bin/backend"
     libexec.install "packaging/launch/ankitov-launch.sh"
-    (libexec/"content/seed").install Dir["content/seed/packages"] if Dir["content/seed/packages"].any?
+    (libexec/"content/seed").install buildpath/"content/seed/packages"
 
     # The launcher expects the `backend` binary and content/seed next to
     # itself; wrap it so `brew install` yields a single `ankitov` command.
