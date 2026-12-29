@@ -1,8 +1,8 @@
 class Ankitov < Formula
   desc "Self-hosted multi-user Anki for schools — server + browser dashboard"
   homepage "https://ankitov.com"
-  url "https://github.com/yitzhakbg/AnkiTov/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "4308bf40f5a660a60c38605242e7229e347003ba13960ae85032f0e0a442ef54"
+  url "https://github.com/yitzhakbg/AnkiTov/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "a2bde30c6506a702b341e1509be6b3750e6fac2d92d2996d00dc397821fa6aa4"
   license "FSL-1.1-ALv2"
   head "https://github.com/yitzhakbg/AnkiTov.git", branch: "main"
 
